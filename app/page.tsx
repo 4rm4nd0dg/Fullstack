@@ -14,7 +14,7 @@ type Transaction = {
 export default function Home() {
   const [loading, setLoading] = useState(false)
   const [text, setText] = useState<string>("");
-  const [amount, setAmount] = useState<number | " " >(0);
+ const [amount, setAmount] = useState<string>("");
   const [transactions , setTransactions] = useState<Transaction[]>([])
    
   const getTransactions = async () => {
@@ -57,7 +57,7 @@ export default function Home() {
       }
       toast.success("Transaction ajouté avec succès")
       setText("")
-      setAmount(0)
+      setAmount("")
     } catch (error) 
     {
       console.error("Error lors de l'ajout" , error);
@@ -227,7 +227,7 @@ onClick={()=>(document.getElementById('my_modal_3') as HTMLDialogElement).showMo
         type="number" 
         name="amount"
         value={amount}
-        onChange={(e) => setAmount(e.target.value === "" ? "" : Number(e.target.value)) }
+       onChange={(e) => setAmount(e.target.value)}
         placeholder="Entrez le montant ...."
         className="input w-full"
         />
